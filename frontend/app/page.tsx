@@ -36,8 +36,8 @@ export default function Parse() {
       if (!res.ok) throw new Error("Failed to process document");
 
       const blob = await res.blob();
-
       const url = window.URL.createObjectURL(blob);
+
       const a = document.createElement("a");
       a.href = url;
       a.download = "logistics_data.xlsx";
@@ -52,48 +52,55 @@ export default function Parse() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white px-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-100 px-6">
 
-      <div className="w-full max-w-xl border border-white/20 rounded-2xl p-8 shadow-lg">
+      <div className="w-full max-w-xl bg-white rounded-2xl shadow-xl border border-slate-200 p-10">
 
-        <h1 className="text-3xl font-semibold text-center mb-2">
-          Logistics PDF → Excel
+        <h1 className="text-3xl font-bold text-slate-800 text-center">
+          Logistics PDF Parser
         </h1>
 
-        <p className="text-gray-400 text-center mb-8">
-          Upload logistics documents and convert them into structured Excel data.
+        <p className="text-slate-500 text-center mt-2 mb-8">
+          Convert logistics PDF documents into structured Excel data.
         </p>
 
-        {/* File Upload */}
-        <input
-          type="file"
-          accept="application/pdf"
-          onChange={handleFileChange}
-          className="block w-full text-sm text-gray-400
-          file:mr-4 file:py-2 file:px-4
-          file:rounded-md file:border-0
-          file:text-sm file:font-semibold
-          file:bg-white file:text-black
-          hover:file:bg-gray-200"
-        />
+        {/* Upload Box */}
+        <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-slate-400 transition">
 
-        {/* File Preview */}
+          <input
+            type="file"
+            accept="application/pdf"
+            onChange={handleFileChange}
+            className="block w-full text-sm text-slate-600
+            file:mr-4 file:py-2 file:px-4
+            file:rounded-lg file:border-0
+            file:text-sm file:font-semibold
+            file:bg-slate-800 file:text-white
+            hover:file:bg-slate-700"
+          />
+
+          <p className="text-xs text-slate-400 mt-2">
+            Supported format: PDF
+          </p>
+        </div>
+
+        {/* Selected File */}
         {file && (
-          <div className="mt-4 text-sm text-gray-300">
-            📄 Selected: <span className="font-medium">{file.name}</span>
+          <div className="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700">
+            📄 <strong>{file.name}</strong>
           </div>
         )}
 
         {/* Error */}
         {error && (
-          <div className="mt-4 bg-red-100 text-red-700 border border-red-300 p-3 rounded-lg text-sm">
+          <div className="mt-4 bg-red-50 text-red-700 border border-red-200 p-3 rounded-lg text-sm">
             ❌ {error}
           </div>
         )}
 
         {/* Success */}
         {success && (
-          <div className="mt-4 bg-green-100 text-green-700 border border-green-300 p-3 rounded-lg text-sm">
+          <div className="mt-4 bg-green-50 text-green-700 border border-green-200 p-3 rounded-lg text-sm">
             ✅ Excel file generated successfully.
           </div>
         )}
@@ -102,16 +109,16 @@ export default function Parse() {
         <button
           onClick={handleUpload}
           disabled={loading}
-          className="w-full mt-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition cursor-pointer"
+          className="w-full mt-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition disabled:opacity-50"
         >
           {loading ? "Processing Document..." : "Upload & Convert"}
         </button>
+
       </div>
 
-      {/* Footer Info */}
-      <p className="text-gray-500 text-sm mt-6 text-center max-w-md">
-        This tool extracts logistics data such as shipment information,
-        origins, destinations, and converts it into structured Excel format.
+      {/* Footer */}
+      <p className="text-slate-500 text-sm mt-6 text-center max-w-md">
+        Upload logistics contracts, shipment records, or bills of lading and automatically convert them into structured Excel datasets.
       </p>
 
     </div>
